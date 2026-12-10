@@ -1,0 +1,30 @@
+---
+import Base from "../layouts/Base.astro";
+import { profile } from "../data/site";
+
+const items = [
+  { label: "Email", text: profile.email, href: `mailto:${profile.email}` },
+  { label: "LinkedIn", text: "linkedin.com/in/roman-shkliar", href: profile.links.linkedin },
+  { label: "GitHub", text: "github.com/Butcherok", href: profile.links.github },
+  { label: "CV", text: "Download PDF", href: profile.links.cv },
+];
+---
+
+<Base title="Contact" description={`How to reach ${profile.name}.`} current="contact">
+  <header class="page-head">
+    <p class="kicker">Contact</p>
+    <h1>Let's talk</h1>
+  </header>
+  <div class="prose">
+    <p>{profile.status}. Email is the fastest way to reach me.</p>
+    <p>Based in {profile.location}, time zone UTC+2.</p>
+  </div>
+  <ul class="contact-list section">
+    {items.map((i) => (
+      <li>
+        <span>{i.label}</span>
+        <a href={i.href}>{i.text}</a>
+      </li>
+    ))}
+  </ul>
+</Base>

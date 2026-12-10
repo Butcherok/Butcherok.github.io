@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://butcherok.github.io/sitemap-index.xml

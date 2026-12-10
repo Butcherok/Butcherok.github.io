@@ -1,0 +1,16 @@
+---
+// Decorative dot grid from the GitHub profile header, fading to the right.
+const cols = 15;
+const rows = 9;
+const dots = Array.from({ length: cols * rows }, (_, i) => {
+  const c = Math.floor(i / rows);
+  const r = i % rows;
+  return { cx: 10 + c * 20, cy: 10 + r * 20, o: (1 - c * 0.06).toFixed(2) };
+});
+---
+
+<svg class="dots" viewBox="0 0 300 180" aria-hidden="true" focusable="false">
+  {dots.map((d) => (
+    <circle cx={d.cx} cy={d.cy} r="1.6" fill="currentColor" opacity={d.o} />
+  ))}
+</svg>

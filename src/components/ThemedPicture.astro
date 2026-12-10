@@ -1,0 +1,33 @@
+---
+import type { Picture } from "../data/site";
+
+interface Props {
+  picture: Picture;
+  sizes: string;
+  eager?: boolean;
+}
+
+const { picture, sizes, eager = false } = Astro.props;
+const set = (theme: "light" | "dark") =>
+  [800, 1600].map((w) => `${picture.base}-${theme}-${w}.webp ${w}w`).join(", ");
+---
+
+<picture>
+  <source
+    media="(prefers-color-scheme: dark)"
+    srcset={set("dark")}
+    sizes={sizes}
+    type="image/webp"
+  />
+  <img
+    src={`${picture.base}-light-800.webp`}
+    srcset={set("light")}
+    sizes={sizes}
+    alt={picture.alt}
+    width={picture.width}
+    height={picture.height}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    fetchpriority={eager ? "high" : "auto"}
+  />
+</picture>
