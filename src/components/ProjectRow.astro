@@ -1,0 +1,29 @@
+---
+import type { Project } from "../data/site";
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<li>
+  <h3>{project.title}</h3>
+  <p>{project.summary}</p>
+  <p class="stack">{project.stack.join(" · ")}</p>
+  <p class="row-links">
+    <a href={project.demo}>
+      demo<span class="visually-hidden"> of {project.title}</span>
+      <span class="arr" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+    <a href={project.repo}>
+      code<span class="visually-hidden"> of {project.title}</span>
+      <span class="arr" aria-hidden="true">
+        ↗
+      </span>
+    </a>
+  </p>
+</li>

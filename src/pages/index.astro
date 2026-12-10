@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import Dots from "../components/Dots.astro";
+import ThemedPicture from "../components/ThemedPicture.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import { profile, projects } from "../data/site";
+
+const featured = projects.filter((p) => p.featured);
+const others = projects.filter((p) => !p.featured);
+---
+
+<Base current="work">
+  <section class="hero" aria-labelledby="hero-title">
+    <Dots />
+    <p class="kicker">{profile.handle}</p>
+    <h1 id="hero-title">{profile.name}</h1>
+    <div class="bar" aria-hidden="true"></div>
+    <p class="sub">{profile.role} · Kyiv</p>
+    <p class="intro">{profile.intro}</p>
+    <p class="status">{profile.status}</p>
+    <ul class="links" aria-label="Contacts">
+      <li>
+        <a href={`mailto:${profile.email}`}>Email</a>
+      </li>
+      <li>
+        <a href={profile.links.linkedin}>LinkedIn</a>
+      </li>
+      <li>
+        <a href={profile.links.github}>GitHub</a>
+      </li>
+      <li>
+        <a href={profile.links.cv}>CV (PDF)</a>
+      </li>
+    </ul>
+  </section>
+
+  {featured.map((p, i) => (
+    <section class={i === 0 ? undefined : "section"} aria-labelledby={`f-${p.slug}`}>
+      <h2 class="label">Featured case study</h2>
+      <article class="card">
+        {p.featured && (
+          <ThemedPicture picture={p.featured.picture} sizes="(min-width: 55rem) 50rem, 100vw" />
+        )}
+        <div class="card-body">
+          <h3 id={`f-${p.slug}`}>{p.title}</h3>
+          <p class="lede">{p.summary}</p>
+          <ul class="dotted">
+            {p.featured?.highlights.map((h) => (
+              <li>
+                <strong>{h.title}</strong> — {h.text}
+              </li>
+            ))}
+          </ul>
+          <p class="stack">{p.stack.join(" · ")}</p>
+          <p class="cta">
+            <a class="btn" href={`/work/${p.slug}/`}>
+              Read the case study
+              <span class="arr" aria-hidden="true">
+                →
+              </span>
+            </a>
+            <a href={p.demo}>
+              Live site
+              <span class="arr" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+            <a href={p.repo}>
+              Source code
+              <span class="arr" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </p>
+        </div>
+      </article>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="other-title">
+    <h2 class="label" id="other-title">
+      Other work
+    </h2>
+    <ul class="list">
+      {others.map((p) => (
+        <ProjectRow project={p} />
+      ))}
+    </ul>
+  </section>
+</Base>

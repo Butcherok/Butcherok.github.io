@@ -1,0 +1,106 @@
+---
+import "../styles/global.css";
+import { profile } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: "work" | "about" | "contact" | "none";
+  noindex?: boolean;
+}
+
+const { title, description = profile.intro, current = "none", noindex = false } = Astro.props;
+
+const fullTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.role}`;
+const canonical = new URL(Astro.url.pathname, profile.siteUrl).href;
+const ogImage = new URL("/og.png", profile.siteUrl).href;
+const csp = [
+  "default-src 'self'",
+  "script-src 'none'",
+  "style-src 'self'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  "connect-src 'self'", // Lighthouse fetches robots.txt from the page context
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+  "upgrade-insecure-requests",
+].join("; ");
+
+const nav = [
+  { id: "work", label: "Work", href: "/" },
+  { id: "about", label: "About", href: "/about/" },
+  { id: "cv", label: "CV", href: profile.links.cv },
+  { id: "contact", label: "Contact", href: "/contact/" },
+] as const;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="wrap site-header">
+      <a class="brand" href="/">
+        <span>~/</span>
+        {profile.handle}
+        <span class="visually-hidden">&#32;— home</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={item.id === current ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <ul>
+          <li>
+            <a href={profile.links.linkedin}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={profile.links.github}>GitHub</a>
+          </li>
+        </ul>
+        <p>
+          © {year} {profile.name}
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

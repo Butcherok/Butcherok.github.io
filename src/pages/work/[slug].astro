@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import ThemedPicture from "../../components/ThemedPicture.astro";
+import { projects, type Project } from "../../data/site";
+
+export function getStaticPaths() {
+  return projects
+    .filter((p) => p.featured)
+    .map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project & { featured: NonNullable<Project["featured"]> };
+}
+
+const { project } = Astro.props;
+const f = project.featured;
+---
+
+<Base title={project.title} description={project.summary} current="work">
+  <article>
+    <header class="page-head">
+      <p class="kicker">Case study</p>
+      <h1>{project.title}</h1>
+      <p class="lede prose">{project.summary}</p>
+      <p class="cta">
+        <a class="btn" href={project.demo}>
+          Live site
+          <span class="arr" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <a href={project.repo}>
+          Source code
+          <span class="arr" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      </p>
+      <dl class="meta">
+        {f.meta.map((m) => (
+          <div>
+            <dt>{m.label}</dt>
+            <dd>{m.value}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Stack</dt>
+          <dd>{project.stack.join(", ")}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <figure class="figure">
+      <ThemedPicture picture={f.picture} sizes="(min-width: 55rem) 50rem, 100vw" eager />
+    </figure>
+
+    <div class="prose">
+      {f.sections.map((s) => (
+        <section>
+          <h2>{s.heading}</h2>
+          {s.paragraphs?.map((t) => (
+            <p>{t}</p>
+          ))}
+          {s.bullets && (
+            <ul class="dotted">
+              {s.bullets.map((b) => (
+                <li>
+                  <strong>{b.title}</strong> — {b.text}
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))}
+      <p class="cta section">
+        <a href="/">
+          <span class="arr arr--back" aria-hidden="true">
+            ←
+          </span>
+          All work
+        </a>
+      </p>
+    </div>
+  </article>
+</Base>

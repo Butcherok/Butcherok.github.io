@@ -1,0 +1,100 @@
+---
+import Base from "../layouts/Base.astro";
+import { about, profile, stack } from "../data/site";
+---
+
+<Base
+  title="About"
+  description={`About ${profile.name}: ${profile.role} from Kyiv.`}
+  current="about"
+>
+  <header class="page-head">
+    <p class="kicker">About</p>
+    <h1>From engineering service to software</h1>
+  </header>
+
+  <div class="prose">
+    {about.lead.map((t) => (
+      <p>{t}</p>
+    ))}
+  </div>
+
+  <section class="section" aria-labelledby="stack-title">
+    <h2 class="label" id="stack-title">
+      Stack
+    </h2>
+    <div class="stack-groups">
+      {stack.map((g) => (
+        <div>
+          <h3>{g.group}</h3>
+          <ul class="chips">
+            {g.items.map((i) => (
+              <li>{i}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="exp-title">
+    <h2 class="label" id="exp-title">
+      Experience
+    </h2>
+    <ul class="timeline">
+      {about.experience.map((e) => (
+        <li>
+          <span class="when">{e.period}</span>
+          <div>
+            <p class="what">{e.role}</p>
+            <p class="where">{e.org}</p>
+            <p>{e.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="edu-title">
+    <h2 class="label" id="edu-title">
+      Education
+    </h2>
+    <ul class="timeline">
+      {about.education.map((e) => (
+        <li>
+          <span class="when">{e.period}</span>
+          <div>
+            <p class="what">{e.title}</p>
+            <p class="where">{e.org}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="lang-title">
+    <h2 class="label" id="lang-title">
+      Languages
+    </h2>
+    <ul class="chips">
+      {about.languages.map((l) => (
+        <li>{l}</li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="else-title">
+    <h2 class="label" id="else-title">
+      Also
+    </h2>
+    <p class="prose">
+      {about.sideProject.text}{" "}
+      <a href={about.sideProject.link.href}>{about.sideProject.link.label}</a>.
+    </p>
+    <p class="cta">
+      <a class="btn" href={profile.links.cv}>
+        Download CV (PDF)
+      </a>
+    </p>
+  </section>
+</Base>
