@@ -74,7 +74,7 @@ export const projects: Project[] = [
     slug: "municipal-website",
     title: "Website for a municipal enterprise, Kyiv",
     summary:
-      "Bilingual public site and a content admin panel for non-technical staff. Built end to end — requirements, design system, code, CI and launch.",
+      "Bilingual public site and a content admin panel for non-technical staff. Built end to end — requirements, design system, code, CI and public release.",
     stack: ["Astro", "React", "TypeScript", "Fastify", "MongoDB", "GitHub Actions"],
     demo: "https://butcherok.github.io/uzn-desna/",
     repo: "https://github.com/Butcherok/uzn-desna",
@@ -97,7 +97,11 @@ export const projects: Project[] = [
         height: 900,
       },
       meta: [
-        { label: "Role", value: "Sole developer — analysis, design, code, testing" },
+        {
+          label: "Role",
+          value:
+            "Sole developer, working with an AI coding assistant: I wrote the specification, made every decision and reviewed all code",
+        },
         { label: "Timeline", value: "Nov – Dec 2026, three releases" },
         { label: "Budget", value: "Zero — free tiers only" },
         { label: "Languages", value: "Ukrainian and English" },
@@ -106,7 +110,7 @@ export const projects: Project[] = [
         {
           heading: "The task",
           paragraphs: [
-            "A district greenery enterprise in Kyiv — around two hundred staff — had no website of its own, only a page on its parent organisation's site that it could not edit. It needed a public site with services, contacts, green zones and the documents that public bodies must publish, and a way for one non-technical employee to keep it up to date.",
+            "A district greenery enterprise in Kyiv — over 200 staff — had no website of its own, only a page on its parent organisation's site that it could not edit. It needed a public site with services, contacts, green zones and the documents that public bodies must publish, and a way for one non-technical employee to keep it up to date.",
             "Constraints: no budget at all, no access to the enterprise's social media, and the result had to be maintainable after handover.",
           ],
         },
@@ -153,15 +157,15 @@ export const projects: Project[] = [
           bullets: [
             {
               title: "Fast on real devices",
-              text: "Lighthouse on the live site: LCP under 2 s, CLS ≤ 0.024, near-zero blocking time; public pages ship a single 2 KB inline script for the theme toggle.",
+              text: "Lighthouse on the live site, 14 pages, mobile: Performance 99–100, LCP up to 2.1 s, CLS up to 0.025, near-zero blocking time; public pages ship a single 2 KB inline script for the theme toggle.",
             },
             {
               title: "Accessible",
-              text: "axe-core WCAG 2.2 AA checks pass in both themes, full keyboard navigation, 44 px touch targets.",
+              text: "0 violations in 792 axe-core runs (WCAG 2.2 AA, both themes, normal and high contrast), full keyboard navigation, 44 px touch targets. Not verified: screen readers.",
             },
             {
               title: "Safe to run",
-              text: "rate-limited login, actions pinned by commit hash, a build scan for secrets, encrypted monthly backups with a verified restore.",
+              text: "rate-limited login, actions pinned by commit hash, a build scan for secrets, a monthly backup workflow and a written restore runbook.",
             },
             {
               title: "Shipped",
@@ -218,7 +222,7 @@ export const projects: Project[] = [
 export const about = {
   lead: [
     "I came to software from engineering management. For twenty years I have run maintenance teams, supply and infrastructure — first at a city gas utility, then as head of the engineering service at a municipal enterprise in Kyiv.",
-    "In 2022–2023 I completed the Full Stack Developer programme at GoIT and have been building with JavaScript since. My strongest project so far is the website of a municipal enterprise, which I took from requirements to launch on my own.",
+    "In 2022–2023 I completed the Full Stack Developer programme at GoIT and have been building with JavaScript since. My strongest project so far is the website of a municipal enterprise, which I took from requirements to a public release, working solo with an AI coding assistant.",
     "What I bring from my first career: writing things down, planning before building, and caring whether the result actually works for the person who has to use it.",
   ],
   experience: [
